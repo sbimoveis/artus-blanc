@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artus Blanc | Landing Page Premium</title>
+  <meta name="description" content="Landing page premium do Artus Blanc, no Altiplano, João Pessoa. Design autoral, lazer premium, assinatura de grandes nomes da arquitetura e lifestyle elevado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f1ea;
+      --bg-soft:#efe9df;
+      --ink:#141414;
+      --muted:#6c665f;
+      --line:rgba(20,20,20,.11);
+      --gold:#c8ab76;
+      --gold-strong:#b99157;
+      --card:#faf7f2;
+      --shadow:0 24px 70px rgba(0,0,0,.12);
+      --radius:26px;
+      --radius-lg:36px;
+      --max:1220px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(200,171,118,.14), transparent 26%),
+        radial-gradient(circle at 10% 20%, rgba(200,171,118,.08), transparent 18%),
+        var(--bg);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(calc(100% - 32px), var(--max));margin:0 auto}
+    .section{padding:96px 0;position:relative}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 16px;border:1px solid rgba(255,255,255,.22);
+      border-radius:999px;color:#fff;background:rgba(255,255,255,.08);
+      backdrop-filter:blur(12px);font-size:12px;text-transform:uppercase;
+      letter-spacing:.18em;font-weight:600
+    }
+    .eyebrow.dark{
+      color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.55)
+    }
+    .site-header{
+      position:fixed;top:18px;left:0;right:0;z-index:1000;
+      pointer-events:none
+    }
+    .site-header .inner{
+      width:min(calc(100% - 24px), 1180px);
+      margin:0 auto;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:14px 18px;border-radius:999px;
+      background:rgba(15,15,15,.40);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(14px);
+      color:#fff;pointer-events:auto;
+      box-shadow:0 10px 30px rgba(0,0,0,.12)
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px
+    }
+    .brand-mark{
+      width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.22);
+      display:grid;place-items:center;
+      font-weight:700;letter-spacing:.06em;
+      background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05))
+    }
+    .brand-title{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .nav-link{
+      font-size:12px;text-transform:uppercase;letter-spacing:.16em;
+      color:rgba(255,255,255,.75);display:none
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 22px;border-radius:999px;font-weight:700;
+      font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      cursor:pointer
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-strong));color:#111;box-shadow:0 16px 38px rgba(185,145,87,.28)}
+    .btn-outline{border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+    .hero{
+      min-height:100svh;display:flex;align-items:flex-end;position:relative;overflow:hidden;
+      padding:120px 0 50px
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.36) 40%, rgba(0,0,0,.78) 100%),
+        url("/assets/images/implantacao-urbana.webp") center center/cover no-repeat;
+      transform:scale(1.08);
+      animation:heroZoom 18s ease-in-out infinite alternate;
+    }
+    .hero::after{
+      content:"";position:absolute;inset:auto -10% -18% auto;
+      width:48vw;height:48vw;max-width:760px;max-height:760px;border-radius:50%;
+      background:radial-gradient(circle, rgba(200,171,118,.30), transparent 62%);
+      filter:blur(30px)
+    }
+    @keyframes heroZoom{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+    .hero-grid{
+      position:relative;z-index:2;
+      display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:end
+    }
+    .hero-copy{max-width:760px}
+    .hero h1{
+      margin:18px 0 18px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(54px, 9vw, 112px);
+      line-height:.9;font-weight:600;color:#fff;
+      letter-spacing:-.03em
+    }
+    .hero p{
+      max-width:680px;color:rgba(255,255,255,.84);
+      font-size:clamp(16px,2vw,19px);margin:0 0 26px
+    }
+    .hero-badges{
+      display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 34px
+    }
+    .hero-badge{
+      padding:12px 16px;border-radius:999px;
+      background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+      color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.13em
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+    .hero-card{
+      align-self:end;background:rgba(244,239,231,.92);border:1px solid rgba(255,255,255,.2);
+      border-radius:30px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(16px)
+    }
+    .price-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#73695e;font-weight:700}
+    .price-value{
+      font-size:clamp(34px,4vw,54px);line-height:1;margin:12px 0 10px;
+      font-weight:800;letter-spacing:-.04em
+    }
+    .price-value small{font-size:.34em;font-weight:700;color:var(--muted)}
+    .mini-note{font-size:13px;color:var(--muted)}
+    .hero-stats{
+      margin-top:22px;padding-top:18px;border-top:1px solid rgba(20,20,20,.08);
+      display:grid;grid-template-columns:repeat(2,1fr);gap:14px
+    }
+    .hero-stat strong{display:block;font-size:26px;line-height:1.1}
+    .hero-stat span{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+    .section-title{
+      margin:18px 0 14px;font-family:'Cormorant Garamond',serif;font-weight:600;
+      font-size:clamp(38px,5vw,72px);line-height:.95;letter-spacing:-.03em
+    }
+    .section-sub{
+      font-size:18px;color:var(--muted);max-width:780px
+    }
+    .two-col{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch
+    }
+    .lux-card,.glass-card,.panel{
+      background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:0 18px 50px rgba(0,0,0,.06)
+    }
+    .lux-card{padding:32px}
+    .glass-card{padding:28px;background:rgba(250,247,242,.82);backdrop-filter:blur(16px)}
+    .story-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px
+    }
+    .story-item{
+      padding:24px;border-radius:22px;background:rgba(255,255,255,.7);border:1px solid var(--line)
+    }
+    .story-item strong{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#6d6356;margin-bottom:10px}
+    .story-item p{margin:0;color:#443f39}
+    .feature-image{
+      position:relative;overflow:hidden;min-height:610px;border-radius:var(--radius-lg);box-shadow:var(--shadow)
+    }
+    .feature-image img{
+      width:100%;height:100%;object-fit:cover
+    }
+    .feature-image .overlay{
+      position:absolute;inset:auto 0 0 0;padding:34px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.78))
+    }
+    .feature-image .overlay h3{
+      color:#fff;font-size:34px;margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-weight:600
+    }
+    .feature-image .overlay p{margin:0;color:rgba(255,255,255,.78)}
+    .cards{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px
+    }
+    .metric-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.60));
+      border:1px solid var(--line);border-radius:24px;padding:26px;
+      box-shadow:0 18px 40px rgba(0,0,0,.05)
+    }
+    .metric-card strong{
+      display:block;font-size:40px;line-height:.95;letter-spacing:-.05em;margin-bottom:10px
+    }
+    .metric-card span{
+      display:block;font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#70675d;font-weight:700;margin-bottom:12px
+    }
+    .metric-card p{margin:0;color:#4c4640;font-size:14px}
+    .designer-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px
+    }
+    .designer{
+      padding:22px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid var(--line)
+    }
+    .designer .role{
+      color:var(--gold-strong);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700
+    }
+    .designer h3{
+      margin:8px 0 10px;font-size:22px;line-height:1.05
+    }
+    .designer p{
+      margin:0;color:#5a534c;font-size:14px
+    }
+    .lifestyle-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px
+    }
+    .location-panel{
+      padding:34px;background:
+        linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.68));
+      border:1px solid var(--line);border-radius:30px;
+      box-shadow:0 18px 44px rgba(0,0,0,.06)
+    }
+    .location-points{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:26px
+    }
+    .point{
+      padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(20,20,20,.07)
+    }
+    .point strong{display:block;font-size:15px}
+    .point span{color:var(--muted);font-size:13px}
+    .lifestyle-card{
+      min-height:480px;position:relative;overflow:hidden;border-radius:30px;box-shadow:var(--shadow)
+    }
+    .lifestyle-card img{width:100%;height:100%;object-fit:cover}
+    .lifestyle-card .overlay{
+      position:absolute;inset:auto 0 0 0;padding:30px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.82))
+    }
+    .lifestyle-card h3{
+      margin:0 0 8px;color:#fff;font-size:38px;font-family:'Cormorant Garamond',serif;font-weight:600
+    }
+    .lifestyle-card p{margin:0;color:rgba(255,255,255,.82)}
+    .gallery-toolbar{
+      display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px
+    }
+    .gallery-grid{
+      columns:3 280px;column-gap:18px
+    }
+    .gallery-item{
+      break-inside:avoid;margin:0 0 18px;position:relative;border-radius:24px;overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,.12);cursor:pointer;background:#ddd
+    }
+    .gallery-item img{
+      width:100%;height:auto;display:block;transition:transform .45s ease
+    }
+    .gallery-item:hover img{transform:scale(1.04)}
+    .gallery-item .label{
+      position:absolute;left:16px;bottom:16px;padding:10px 12px;border-radius:999px;
+      background:rgba(20,20,20,.54);backdrop-filter:blur(12px);color:#fff;font-size:11px;
+      letter-spacing:.16em;text-transform:uppercase
+    }
+    .typology-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px
+    }
+    .typology-card{
+      padding:28px;border-radius:26px;background:rgba(255,255,255,.72);border:1px solid var(--line)
+    }
+    .typology-card h3{margin:0 0 14px;font-size:28px}
+    .typology-card ul{margin:0;padding-left:18px;color:#544d46}
+    .typology-card li+li{margin-top:8px}
+    .plan-card{
+      display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:center
+    }
+    .plan-preview{
+      border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#f6f1e8
+    }
+    .plan-preview img{width:100%;height:100%;object-fit:cover}
+    .cta-band{
+      position:relative;overflow:hidden;
+      padding:38px;border-radius:34px;background:
+        linear-gradient(135deg, rgba(22,22,22,.98), rgba(38,31,22,.96));
+      color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.18)
+    }
+    .cta-band::before{
+      content:"";position:absolute;right:-140px;top:-120px;width:360px;height:360px;border-radius:50%;
+      background:radial-gradient(circle, rgba(200,171,118,.25), transparent 68%)
+    }
+    .cta-band .grid{
+      position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center
+    }
+    .cta-band h3{
+      margin:0 0 10px;font-size:clamp(34px,4vw,56px);line-height:.95;
+      font-family:'Cormorant Garamond',serif;font-weight:600
+    }
+    .cta-band p{margin:0;color:rgba(255,255,255,.74);max-width:720px}
+    .footer{
+      padding:42px 0 62px;color:#61584e
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start
+    }
+    .footer small{
+      display:block;margin-top:10px;font-size:12px;line-height:1.6;color:#7a7167
+    }
+    .floating-wa{
+      position:fixed;right:18px;bottom:18px;z-index:1200;
+      display:inline-flex;align-items:center;gap:10px;padding:15px 18px;border-radius:999px;
+      background:#131313;color:#fff;box-shadow:0 16px 42px rgba(0,0,0,.22);font-weight:700;
+      border:1px solid rgba(255,255,255,.09)
+    }
+    .floating-wa span:last-child{display:none}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    .modal{
+      position:fixed;inset:0;display:none;place-items:center;z-index:3000;
+      background:rgba(0,0,0,.88);padding:22px
+    }
+    .modal.open{display:grid}
+    .modal-dialog{width:min(1200px, 100%);position:relative}
+    .modal-image{
+      width:100%;max-height:84vh;object-fit:contain;border-radius:20px;background:#0f0f0f
+    }
+    .modal-close{
+      position:absolute;top:16px;right:16px;width:46px;height:46px;border:none;border-radius:50%;
+      background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer
+    }
+    .modal-caption{
+      margin-top:14px;color:#fff;display:flex;justify-content:space-between;gap:16px;align-items:center;
+      font-size:14px
+    }
+    .modal-nav{display:flex;gap:10px}
+    .modal-nav button{
+      border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:12px 14px;cursor:pointer
+    }
+    @media (max-width: 1100px){
+      .hero-grid,.two-col,.cta-band .grid,.plan-card,.typology-grid,.lifestyle-grid{grid-template-columns:1fr}
+      .cards,.designer-grid{grid-template-columns:repeat(2,1fr)}
+      .feature-image{min-height:460px}
+      .site-header .inner{padding:12px 14px}
+      .nav-link{display:none}
+    }
+    @media (max-width: 760px){
+      .section{padding:74px 0}
+      .hero{padding-top:110px}
+      .hero h1{font-size:68px}
+      .cards,.designer-grid,.location-points{grid-template-columns:1fr}
+      .hero-card{padding:24px}
+      .price-value{font-size:42px}
+      .gallery-grid{columns:1 280px}
+      .brand-sub,.brand-mark,.nav-link{display:none}
+      .nav-actions .btn{padding:13px 16px;font-size:11px}
+      .floating-wa span:last-child{display:inline}
+      .floating-wa span:first-child{display:none}
+      .hero-stats{grid-template-columns:1fr 1fr}
+    }
+  
+    .lightbox{position:fixed;inset:0;background:rgba(8,8,8,.88);display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease, visibility .25s ease;z-index:120}
+    .lightbox.open{opacity:1;visibility:visible;pointer-events:auto}
+    .lightbox-backdrop{position:absolute;inset:0}
+    .lightbox-panel{position:relative;z-index:1;max-width:min(92vw,1400px);max-height:90vh;display:flex;align-items:center;justify-content:center}
+    .lightbox img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:20px;box-shadow:0 30px 100px rgba(0,0,0,.45)}
+    .lightbox-close,.lightbox-nav{position:absolute;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);color:#fff;transition:.2s ease}
+    .lightbox-close:hover,.lightbox-nav:hover{background:rgba(255,255,255,.22)}
+    .lightbox-close{top:18px;right:18px;width:52px;height:52px;border-radius:50%;font-size:26px;z-index:2}
+    .lightbox-nav{top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;font-size:30px;z-index:2}
+    .lightbox-prev{left:18px}
+    .lightbox-next{right:18px}
+    .lightbox-caption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.42);backdrop-filter:blur(10px);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;z-index:2;max-width:calc(100% - 40px);text-align:center}
+    .gallery a{cursor:zoom-in}
+    @media (max-width: 640px){
+      .lightbox{padding:16px}
+      .lightbox-close{top:12px;right:12px;width:46px;height:46px}
+      .lightbox-nav{width:46px;height:46px;font-size:24px}
+      .lightbox-prev{left:10px}
+      .lightbox-next{right:10px}
+      .lightbox-caption{bottom:12px;font-size:11px;letter-spacing:.1em}
+    }
+
+  </style>
+</head>
+<body>
+  <!-- produção local: imagens empacotadas em assets/images -->
+  <header class="site-header">
+    <div class="inner">
+      <div class="brand">
+        <div class="brand-mark">SB</div>
+        <div>
+          <div class="brand-title">SB Imóveis</div>
+          <div class="brand-sub">Apresentação exclusiva • Artus Blanc</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link" href="#galeria">Galeria</a>
+        <a class="nav-link" href="#tipologias">Tipologias</a>
+        <a class="nav-link" href="#localizacao">Localização</a>
+        <a class="btn btn-gold" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Artus%20Blanc.%20Gostaria%20de%20receber%20mais%20informa%C3%A7%C3%B5es%20e%20a%20tabela%20atualizada." target="_blank" rel="noopener">Fale Conosco</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Quiet Luxury • Altiplano • João Pessoa</span>
+        <h1>Artus Blanc</h1>
+        <p>
+          Um lançamento com assinatura autoral, presença imponente e atmosfera rara.
+          No ponto alto do Altiplano, o Artus Blanc reúne arquitetura contemporânea,
+          lazer premium, sofisticação silenciosa e um estilo de vida desenhado para
+          quem exige mais do que metragem: exige presença.
+        </p>
+        <div class="hero-badges">
+          <div class="hero-badge">48 pavimentos</div>
+          <div class="hero-badge">105 m² a 168 m²</div>
+          <div class="hero-badge">3 ou 4 suítes</div>
+          <div class="hero-badge">Piscina aquecida no 18º andar</div>
+          <div class="hero-badge">Entrega prevista: fev/2030</div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Artus%20Blanc.%20Gostaria%20de%20receber%20mais%20informa%C3%A7%C3%B5es%20e%20a%20tabela%20atualizada." target="_blank" rel="noopener">Fale Conosco</a>
+          <a class="btn btn-outline" href="#galeria">Ver Galeria</a>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal">
+        <div class="price-kicker">Unidades disponíveis • Tabela consultada</div>
+        <div class="price-value">R$ 1,53 mi <small>a partir de*</small></div>
+        <p class="mini-note">
+          Entrada, parcelas mensais, semestrais e saldo final estruturados.
+          Ideal para quem quer comprar com assinatura premium e potencial de valorização.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>3 min</strong>
+            <span>Praia do Cabo Branco</span>
+          </div>
+          <div class="hero-stat">
+            <strong>6 min</strong>
+            <span>Praia de Tambaú</span>
+          </div>
+          <div class="hero-stat">
+            <strong>2 e 3</strong>
+            <span>Vagas por unidade</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Duplex & Coberturas</strong>
+            <span>Perfil elevado</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="lux-card reveal">
+        <span class="eyebrow dark">Um projeto com assinatura</span>
+        <h2 class="section-title">Design que não grita.<br>Impressiona.</h2>
+        <p class="section-sub">
+          O conceito do Artus Blanc orbita o <em>quiet luxury</em>: linhas elegantes,
+          paleta clara, valorização da luz natural, vidro, amplitude visual e
+          uma leitura arquitetônica que transmite status sem excessos.
+        </p>
+
+        <div class="story-grid">
+          <div class="story-item">
+            <strong>Altiplano</strong>
+            <p>
+              Um dos endereços mais valorizados de João Pessoa, com acesso rápido à orla,
+              serviços, gastronomia e mobilidade sem abrir mão da privacidade.
+            </p>
+          </div>
+          <div class="story-item">
+            <strong>Escala</strong>
+            <p>
+              48 pavimentos, plantas de 105 m², 120 m², 142 m² e 168 m², além de
+              duplex e coberturas para um perfil ainda mais exclusivo.
+            </p>
+          </div>
+          <div class="story-item">
+            <strong>Experiência</strong>
+            <p>
+              Wellness, sky pool aquecida, sports bar, wine bar, family spaces, lounges,
+              brinquedotecas, coworking e uma curadoria real de lazer.
+            </p>
+          </div>
+          <div class="story-item">
+            <strong>Pedigree</strong>
+            <p>
+              Desenvolvido pela GHC Incorporações, empresa do Grupo Henriques Crispim,
+              com DNA de alto padrão, design e execução voltados ao segmento premium.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-image reveal">
+        <img src="/assets/images/fachada-principal.webp" alt="Detalhe da fachada do Artus Blanc" />
+        <div class="overlay">
+          <h3>Uma presença que muda o skyline</h3>
+          <p>
+            Um volume vertical esculpido para valorizar vista, luz natural e sensação de
+            permanência. O Artus Blanc nasce para ser percebido de longe e desejado de perto.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container cards">
+      <div class="metric-card reveal">
+        <span>Ficha técnica</span>
+        <strong>48</strong>
+        <p>Pavimentos com composição residencial, lazer elevado, wellness, lobby, family spaces e garagens.</p>
+      </div>
+      <div class="metric-card reveal">
+        <span>Tipologias</span>
+        <strong>105-168</strong>
+        <p>Metros quadrados nas plantas principais, com opções amplas para 3 ou 4 suítes.</p>
+      </div>
+      <div class="metric-card reveal">
+        <span>Diferencial</span>
+        <strong>18º</strong>
+        <p>Sky pool aquecida posicionada em altura estratégica, reforçando vista, exclusividade e lifestyle.</p>
+      </div>
+      <div class="metric-card reveal">
+        <span>Entrega prevista</span>
+        <strong>2030</strong>
+        <p>Empreendimento com entrega prevista para fevereiro de 2030, ideal para compra patrimonial de longo prazo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <span class="eyebrow dark reveal">Grandes nomes por trás do conceito</span>
+      <h2 class="section-title reveal">Assinaturas que elevam o projeto</h2>
+      <p class="section-sub reveal">
+        Mais do que um lançamento, o Artus Blanc reúne uma combinação de profissionais
+        reconhecidos em arquitetura, paisagismo e interiores para criar uma experiência
+        sofisticada, leve e atemporal.
+      </p>
+
+      <div class="designer-grid">
+        <div class="designer reveal">
+          <div class="role">Arquitetura</div>
+          <h3>Ricardo Nogueira</h3>
+          <p>Traço contemporâneo, elegante e conectado ao contexto local, com protagonismo para vista e luminosidade.</p>
+        </div>
+        <div class="designer reveal">
+          <div class="role">Paisagismo</div>
+          <h3>Benedito Abbud</h3>
+          <p>Percursos sensoriais, contemplação e frescor em uma leitura paisagística de assinatura nacional.</p>
+        </div>
+        <div class="designer reveal">
+          <div class="role">Interiores</div>
+          <h3>João Armentano</h3>
+          <p>Moradia consciente, conforto elevado e atmosfera refinada, com estética madura e essencial.</p>
+        </div>
+        <div class="designer reveal">
+          <div class="role">Apartamentos</div>
+          <h3>Ponto3 Arquitetura</h3>
+          <p>Interiores leves, materiais nobres e tradução do conceito “blanc” em espaços claros, sofisticados e amplos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="localizacao" style="padding-top:0">
+    <div class="container lifestyle-grid">
+      <div class="location-panel reveal">
+        <span class="eyebrow dark">Altiplano • localização estratégica</span>
+        <h2 class="section-title" style="font-size:clamp(38px,5vw,64px)">O alto padrão perto da orla</h2>
+        <p class="section-sub" style="max-width:none">
+          O Artus Blanc está na Avenida João Cirilo da Silva, no Altiplano. A proposta une
+          valorização patrimonial, mobilidade e acesso rápido à beira-mar de Cabo Branco,
+          Tambaú e serviços essenciais do dia a dia.
+        </p>
+
+        <div class="location-points">
+          <div class="point"><strong>Praia do Cabo Branco</strong><span>aprox. 3 min</span></div>
+          <div class="point"><strong>Supermercado Litoral Altiplano</strong><span>aprox. 3 min</span></div>
+          <div class="point"><strong>Padaria</strong><span>aprox. 4 min</span></div>
+          <div class="point"><strong>Academia</strong><span>aprox. 5 min</span></div>
+          <div class="point"><strong>Praia de Tambaú</strong><span>aprox. 6 min</span></div>
+          <div class="point"><strong>Estação Ciência</strong><span>aprox. 8 min</span></div>
+        </div>
+      </div>
+
+      <div class="lifestyle-card reveal">
+        <img src="/assets/images/fachada-detalhe.webp" alt="Vista do mar a partir do Artus Blanc" />
+        <div class="overlay">
+          <h3>Mar, altitude e exclusividade</h3>
+          <p>
+            A combinação do Altiplano com a proximidade da orla cria uma percepção de endereço
+            raro: alto padrão, vista valorizada e lifestyle urbano-residencial de João Pessoa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="gallery-toolbar">
+        <div>
+          <span class="eyebrow dark reveal">Galeria ampliável</span>
+          <h2 class="section-title reveal" style="margin-bottom:8px">Veja os detalhes de perto</h2>
+          <p class="section-sub reveal">
+            Clique em qualquer imagem para ampliar. A seleção abaixo foi organizada para transmitir
+            fachada, áreas comuns, wellness, lazer, interiores e atmosfera do empreendimento.
+          </p>
+        </div>
+        <a class="btn btn-gold reveal" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20quero%20receber%20a%20tabela%20atualizada%20do%20Artus%20Blanc%20e%20entender%20quais%20unidades%20encaixam%20melhor%20para%20mim." target="_blank" rel="noopener">Receber tabela atualizada</a>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal" data-caption="Fachada e implantação urbana" data-src="/assets/images/implantacao-urbana.webp">
+          <img src="/assets/images/implantacao-urbana.webp" alt="Implantação urbana do Artus Blanc" />
+          <figcaption class="label">Implantação urbana</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Detalhe da fachada e vista" data-src="/assets/images/fachada-detalhe.webp">
+          <img src="/assets/images/fachada-detalhe.webp" alt="Detalhe da fachada Artus Blanc" />
+          <figcaption class="label">Fachada detalhe</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Lobby com linguagem sofisticada e minimalista" data-src="/assets/images/lobby.webp">
+          <img src="/assets/images/lobby.webp" alt="Lobby Artus Blanc" />
+          <figcaption class="label">Lobby</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Espaço família externo" data-src="/assets/images/espaco-familia-externo.webp">
+          <img src="/assets/images/espaco-familia-externo.webp" alt="Espaço família externo" />
+          <figcaption class="label">Family spaces</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Terraço wellness" data-src="/assets/images/terraco-wellness.webp">
+          <img src="/assets/images/terraco-wellness.webp" alt="Terraço wellness" />
+          <figcaption class="label">Wellness</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Solário e atmosfera resort" data-src="/assets/images/solario.webp">
+          <img src="/assets/images/solario.webp" alt="Solário" />
+          <figcaption class="label">Solário</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Vista aérea das áreas de lazer" data-src="/assets/images/lazer-aereo.webp">
+          <img src="/assets/images/lazer-aereo.webp" alt="Vista aérea de lazer" />
+          <figcaption class="label">Lazer aéreo</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Sports bar" data-src="/assets/images/sports-bar.webp">
+          <img src="/assets/images/sports-bar.webp" alt="Sports Bar" />
+          <figcaption class="label">Sports bar</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Wine bar" data-src="/assets/images/wine-bar.webp">
+          <img src="/assets/images/wine-bar.webp" alt="Wine bar" />
+          <figcaption class="label">Wine bar</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="SPA" data-src="/assets/images/spa.webp">
+          <img src="/assets/images/spa.webp" alt="Spa" />
+          <figcaption class="label">SPA</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Academia" data-src="/assets/images/academia.webp">
+          <img src="/assets/images/academia.webp" alt="Academia" />
+          <figcaption class="label">Academia</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Sala do apartamento tipo 02" data-src="/assets/images/living-apartamento.webp">
+          <img src="/assets/images/living-apartamento.webp" alt="Sala apartamento tipo" />
+          <figcaption class="label">Sala tipo</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Banho master do apartamento tipo" data-src="/assets/images/banho-master.webp">
+          <img src="/assets/images/banho-master.webp" alt="Banho master do apartamento tipo" />
+          <figcaption class="label">Banho master</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Sala de jantar" data-src="/assets/images/sala-jantar.webp">
+          <img src="/assets/images/sala-jantar.webp" alt="Sala de jantar" />
+          <figcaption class="label">Sala de jantar</figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-caption="Lounge de piscina" data-src="/assets/images/lounge-piscina.webp">
+          <img src="/assets/images/lounge-piscina.webp" alt="Lounge piscina" />
+          <figcaption class="label">Lounge</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tipologias">
+    <div class="container">
+      <span class="eyebrow dark reveal">Tipologias & plantas</span>
+      <h2 class="section-title reveal">Configurações para estilos de vida diferentes</h2>
+      <p class="section-sub reveal">
+        O Artus Blanc atende perfis distintos dentro do segmento premium:
+        de plantas elegantes e funcionais a unidades maiores para quem quer escala, vista e presença.
+      </p>
+
+      <div class="typology-grid">
+        <div class="typology-card reveal">
+          <h3>Unidades principais</h3>
+          <ul>
+            <li>105 m² • 3 suítes • 2 vagas</li>
+            <li>120 m² • 3 suítes • 2 vagas</li>
+            <li>142 m² • 3 suítes • 3 vagas</li>
+            <li>168 m² • 4 suítes • 3 vagas</li>
+            <li>Duplex • 3 vagas</li>
+            <li>Coberturas • 4 vagas</li>
+          </ul>
+        </div>
+
+        <div class="typology-card reveal">
+          <h3>Lazer premium em múltiplos níveis</h3>
+          <ul>
+            <li>Lobby design, sala de reunião, minimercado e pet care</li>
+            <li>Salão de festas com brinquedoteca e sports bar</li>
+            <li>Espaços família, jogos, coworking, playground e quadra de areia</li>
+            <li>Wine bar e gourmet no pavimento 1</li>
+            <li>Wellness, spa, massagem, sauna e terraço no pavimento 16</li>
+            <li>Piscina aquecida no 18º andar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card plan-card reveal" style="margin-top:22px">
+        <div class="plan-preview">
+          <img src="/assets/images/plantas-composite.webp" alt="Plantas do pavimento tipo" />
+        </div>
+        <div>
+          <span class="eyebrow dark" style="margin-bottom:12px">Planta tipo</span>
+          <h3 style="margin:0 0 12px;font-size:36px;line-height:1.02">Escolha a combinação que mais encaixa no seu momento</h3>
+          <p style="margin:0 0 18px;color:#5a534c">
+            A distribuição interna privilegia amplitude, integração social,
+            luminosidade e conforto. Em um produto desta categoria, a planta importa
+            tanto quanto o endereço — e aqui os dois trabalham juntos.
+          </p>
+          <a class="btn btn-gold" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20quero%20receber%20as%20plantas%20e%20a%20disponibilidade%20do%20Artus%20Blanc." target="_blank" rel="noopener">Solicitar plantas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="grid">
+          <div>
+            <span class="eyebrow">Apresentação exclusiva • SB Imóveis</span>
+            <h3>Quer entender quais unidades fazem mais sentido para o seu perfil?</h3>
+            <p>
+              Receba a tabela atualizada, simulações, disponibilidade e uma curadoria
+              das melhores opções do empreendimento conforme seu objetivo:
+              moradia, patrimônio ou posicionamento.
+            </p>
+          </div>
+          <div>
+            <a class="btn btn-gold" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20quero%20falar%20com%20a%20SB%20Im%C3%B3veis%20sobre%20o%20Artus%20Blanc." target="_blank" rel="noopener">Fale Conosco</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Artus Blanc • SB Imóveis</strong>
+        <small>
+          Material promocional digital desenvolvido para apresentação comercial. Imagens ilustrativas do empreendimento.
+          Valores, disponibilidade e condições podem sofrer alteração sem aviso prévio. Consulte sempre a tabela atualizada.
+          Referência de preço exibida: unidade a partir de R$ 1.538.626,16.
+        </small>
+      </div>
+      <div style="text-align:right">
+        <strong style="display:block">Fale com a SB Imóveis</strong>
+        <small>(83) 98643-0027 • Atendimento via WhatsApp</small>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/5583986430027?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Artus%20Blanc." target="_blank" rel="noopener">
+    <span>Fale Conosco</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <div class="modal" id="galleryModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="Fechar">×</button>
+      <img class="modal-image" alt="" />
+      <div class="modal-caption">
+        <div class="caption-text"></div>
+        <div class="modal-nav">
+          <button type="button" class="prev-btn">Anterior</button>
+          <button type="button" class="next-btn">Próxima</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    reveals.forEach(el=>io.observe(el));
+
+    const items = [...document.querySelectorAll('.gallery-item')];
+    const modal = document.getElementById('galleryModal');
+    const modalImg = modal.querySelector('.modal-image');
+    const captionText = modal.querySelector('.caption-text');
+    const closeBtn = modal.querySelector('.modal-close');
+    const prevBtn = modal.querySelector('.prev-btn');
+    const nextBtn = modal.querySelector('.next-btn');
+    let currentIndex = 0;
+
+    function openModal(index){
+      currentIndex = index;
+      const item = items[currentIndex];
+      modalImg.src = item.dataset.src;
+      modalImg.alt = item.querySelector('img').alt || '';
+      captionText.textContent = item.dataset.caption || '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalImg.src = '';
+      document.body.style.overflow = '';
+    }
+    function step(dir){
+      currentIndex = (currentIndex + dir + items.length) % items.length;
+      openModal(currentIndex);
+    }
+
+    items.forEach((item,index)=>{
+      item.addEventListener('click', ()=>openModal(index));
+    });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    prevBtn.addEventListener('click', ()=>step(-1));
+    nextBtn.addEventListener('click', ()=>step(1));
+    window.addEventListener('keydown', (e)=>{
+      if(!modal.classList.contains('open')) return;
+      if(e.key === 'Escape') closeModal();
+      if(e.key === 'ArrowLeft') step(-1);
+      if(e.key === 'ArrowRight') step(1);
+    });
+  </script>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <button class="lightbox-close" type="button" aria-label="Fechar visualização">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagem anterior">‹</button>
+    <div class="lightbox-panel">
+      <img id="lightboxImage" src="" alt="Visualização ampliada" />
+    </div>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Próxima imagem">›</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    (() => {
+      const galleryLinks = Array.from(document.querySelectorAll('.gallery a'));
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeButton = lightbox.querySelector('.lightbox-close');
+      const prevButton = lightbox.querySelector('.lightbox-prev');
+      const nextButton = lightbox.querySelector('.lightbox-next');
+      const backdrop = lightbox.querySelector('[data-close="true"]');
+      let currentIndex = 0;
+      if (!galleryLinks.length) return;
+      const openLightbox = (index) => {
+        currentIndex = index;
+        const link = galleryLinks[currentIndex];
+        const img = link.querySelector('img');
+        const caption = link.querySelector('span');
+        lightboxImage.src = link.getAttribute('href');
+        lightboxImage.alt = (img && img.alt) || 'Imagem ampliada';
+        lightboxCaption.textContent = (caption && caption.textContent) || (img && img.alt) || '';
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeLightbox = () => {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+      const step = (direction) => {
+        currentIndex = (currentIndex + direction + galleryLinks.length) % galleryLinks.length;
+        openLightbox(currentIndex);
+      };
+      galleryLinks.forEach((link, index) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          openLightbox(index);
+        });
+      });
+      closeButton.addEventListener('click', closeLightbox);
+      backdrop.addEventListener('click', closeLightbox);
+      prevButton.addEventListener('click', () => step(-1));
+      nextButton.addEventListener('click', () => step(1));
+      document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') step(-1);
+        if (event.key === 'ArrowRight') step(1);
+      });
+    })();
+  </script>
+
+</body>
+</html>
